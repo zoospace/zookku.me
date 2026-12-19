@@ -565,6 +565,12 @@ $("dYes").onclick=()=>{$("dlg").close();const c=dlgCb;dlgCb=null;c?.(true)};
 $("dNo").onclick=()=>{$("dlg").close();const c=dlgCb;dlgCb=null;c?.(false)};
 $("dlg").addEventListener("cancel",()=>{dlgCb=null});
 $("dX").onclick=()=>{dlgCb=null;$("dlg").close()};
+{const out=(d,e)=>{if(e.target!==d)return false;const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+ const on=(id,fn)=>{const d=$(id);if(d)d.addEventListener("click",e=>{if(out(d,e))fn()})};
+ on("dlg",()=>$("dX").click());
+ on("dpk",()=>$("dpk").close());
+ on("tpk",()=>$("tpk").close());
+ on("ced",()=>{const touched=editing||$("cDate").value||$("tx-meal").value.trim()||$("cMeet").value.trim();touched?$("cSave2").click():$("ced").close()});}
 {const R=document.documentElement,mark=()=>document.querySelectorAll(".skins button").forEach(b=>b.setAttribute("aria-checked",b.dataset.skin===R.dataset.skin));document.querySelectorAll(".skins button").forEach(b=>{b.setAttribute("role","radio");b.onclick=()=>{R.dataset.skin=b.dataset.skin;try{localStorage.setItem("bucket-skin",b.dataset.skin)}catch(e){}mark()}});mark()}
 
 function toast(m){$("status").textContent=m}
@@ -628,7 +634,7 @@ $("pickBtn").onclick=()=>{
     if(pool.length>1)while(p===last)p=pool[Math.floor(Math.random()*pool.length)];
     last=p;
     $("dSub").textContent="오늘은 이거 어때?";ask.sub=true;
-    ask(p.title,`${placeOf(p)} · ${CN[catOf(p)]}${seasonOf(p)?" · "+seasonOf(p)+" 한정":""} · ${p.author==="주원"?"주원이":"동규가"} 적었어요\n${detail(p)}`,"좋아!","다시 뽑기",ok=>{if(!ok)setTimeout(show,120)});
+    ask(p.title,`${CN[catOf(p)]}${p.food?" · "+p.food:""} · ${josa(p.author)} 적었어요`,"좋아!","다시 뽑기",ok=>{if(!ok)setTimeout(show,120)});
   };
   show();
 };
