@@ -34,6 +34,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:999px}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .plan small{white-space:nowrap;display:inline-block}.plan i{display:block;font-style:normal;font-family:inherit;font-size:13px;opacity:.9;margin-bottom:1px}
+#importOld:not([hidden]){display:block}
 </style>
 <script>try{const k=localStorage.getItem("bucket-skin");document.documentElement.dataset.skin=["blue","pink","white"].includes(k)?k:"blue"}catch(e){document.documentElement.dataset.skin="blue"}</script>
 </head>
@@ -230,7 +231,7 @@ details:not([open]) summary::after{content:"▸"}
 .ch .av{width:34px;height:34px}
 .cd{font-family:Jua,sans-serif;font-size:19px}
 .ct{font-weight:700;font-size:20px;font-family:Jua,sans-serif}
-.cc .ch{gap:8px;flex-wrap:nowrap}.cc .ch .av{width:34px;height:34px}.cc .ch .av img,.cc .ch .av svg{width:34px;height:34px}.cc .who{font-weight:700;font-size:15px;white-space:nowrap}.cc .ct{margin-top:-2px}.cc .bd{margin-left:auto;display:flex;gap:5px}
+.cc .ch{gap:8px;flex-wrap:nowrap;align-items:center}.cc .wp{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px}.cc .wp.wj{background:#ffe6ec}.cc .wp.wd{background:#e1f1ff}.cc .ch .av{width:36px;height:36px;flex:none}.cc .ch .av img,.cc .ch .av svg{width:36px;height:36px}.cc .who{font-family:Jua,sans-serif;font-weight:400;font-size:17px;white-space:nowrap;color:#2b3a4f}.cc .bd .badge{font-size:15px;padding:6px 12px}.cc .ct{margin-top:-2px}.cc .bd{margin-left:auto;display:flex;gap:5px}
 .cc .info{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cc .info>div{background:var(--bg);border-radius:14px;padding:9px 12px}.cc .info dt{font-size:12px;color:var(--soft)}.cc .info dd{margin:2px 0 0;font-weight:700;font-size:15px}.cc .info dd.no,.cc .plist .no{color:var(--soft);font-weight:400}
 .cc .pl2{font-size:12px;color:var(--soft);margin-top:2px}.cc .plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cc .plist li{display:flex;align-items:center;gap:10px}.cc .plist li>svg{flex:none;width:30px;height:30px}.cc .plist small{display:block;font-size:12px;color:var(--soft)}.cc .plist b{font-size:15px}.cc .plist .pp2{font-size:13px;color:var(--red);margin-left:6px}
 .badge{border-radius:999px;padding:2px 10px;font-size:13px;background:var(--bg);color:var(--ink)}
@@ -251,7 +252,7 @@ h2.sec{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:22px 0 1
 <h2 class="sec" id="pastH" hidden>지난 데이트</h2>
 <div id="pastCourses" style="display:grid;gap:10px"></div>
 </div>
-<button type="button" id="importOld" hidden style="display:block;margin:6px auto 10px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--card);color:var(--red);font-size:15px">예전 목록 가져오기</button>
+<button type="button" id="importOld" hidden style="width:fit-content;margin:6px auto 10px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--card);color:var(--red);font-size:15px">예전 목록 가져오기</button>
 <p class="status" id="status"></p>
 </main>
 
@@ -265,9 +266,9 @@ h2.sec{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:22px 0 1
 #tpk{max-width:400px}#tpk .tl{margin:6px 2px 6px;font-size:14px;color:var(--soft);text-align:left}.hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hrs button,.mins button{min-height:50px;background:var(--bg);color:var(--ink);font-family:Jua,sans-serif;font-size:18px;padding:0}.hrs button.on,.mins button.on{background:var(--red);color:#fff}.mins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
 #dpk{max-width:400px}#dpk p{margin:0 0 12px}
 .days button:disabled{opacity:.3;cursor:default}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:6px 0 14px}.days button{min-height:54px;border-radius:14px;background:var(--bg);color:var(--ink);padding:4px 0;display:grid;line-height:1.15;font-size:18px;font-family:Jua,sans-serif}.days button small{font-size:12px;color:var(--soft)}.days button em{font-style:normal;font-size:11px;color:var(--soft);line-height:1}.days button[aria-checked=true] em{color:#fff}.days button.sun small{color:#e5484d}.days button.sat small{color:#3b82f6}.days button[aria-checked=true]{background:var(--red);color:#fff}.days button[aria-checked=true] small{color:#fff}.days .tdy{font-weight:700}
-#ied{text-align:left;max-width:420px}#ied h3{text-align:center}#ied .ekm{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;background:#fee500;color:#3a1d1d;font-weight:700;font-size:15px;text-decoration:none;margin:-2px 0 4px}#ied .ekm svg{width:18px;height:18px}#ied .esck{display:flex;align-items:center;gap:8px;background:none;padding:0;min-height:40px;font-size:15px;color:var(--ink)}#ied .esck .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--line,#c9dcef);display:grid;place-items:center;color:transparent;font-size:14px}#ied .esck[aria-pressed=true] .bx{background:var(--red);border-color:var(--red);color:#fff}#ied .eseas[hidden]{display:none}#ied .eseas{display:flex;gap:6px;margin:4px 0 12px}#ied .eseas button{flex:1;min-height:40px;font-size:14px;background:var(--bg);color:var(--ink)}#ied .eseas button.on{background:var(--red);color:#fff}
-#ied #eFoodRow{display:grid;gap:6px;font-size:14px;color:var(--soft);margin-bottom:10px}#ied #eFoodRow[hidden]{display:none}#ied .efc{display:flex;flex-wrap:wrap;gap:6px}#ied .efc button{min-height:36px;padding:0 12px;font-size:14px;background:var(--bg);color:var(--ink)}#ied .efc button[aria-pressed=true]{background:var(--red);color:#fff}
-#ied .ehint{font-size:12px;color:var(--soft);margin:0 2px 10px}#ied label.f{display:grid;gap:4px;font-size:14px;color:var(--soft);margin-bottom:10px}#ied input,#ied select{width:100%;font-size:16px;border:0;background:var(--bg);border-radius:14px;padding:10px 12px;min-height:46px;color:var(--ink)}
+#ied{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;text-align:left;max-width:380px;padding:16px 16px 12px;border-radius:24px}#ied h3{font-size:19px;margin:2px 0 10px}#ied .btns button{min-height:44px}#ied .dx{width:36px;height:36px;top:10px;right:10px}#ied h3{text-align:center}#ied .ekm{flex:none;display:flex;align-items:center;justify-content:center;gap:3px;min-height:40px;padding:0 11px;border-radius:12px;background:#fee500;color:#3a1d1d;font-weight:700;font-size:14px;text-decoration:none}#ied .ekm svg{width:18px;height:18px}#ied .esck{display:flex;align-items:center;gap:8px;background:none;padding:0;min-height:36px;font-size:14px;color:var(--ink)}#ied .esck .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--line,#c9dcef);display:grid;place-items:center;color:transparent;font-size:14px}#ied .esck[aria-pressed=true] .bx{background:var(--red);border-color:var(--red);color:#fff}#ied .eseas[hidden]{display:none}#ied .eseas{display:flex;gap:6px;margin:2px 0 6px}#ied .eseas button{flex:1;min-height:40px;font-size:14px;background:var(--bg);color:var(--ink)}#ied .eseas button.on{background:var(--red);color:#fff}
+#ied #eFoodRow{display:grid;gap:5px;font-size:12px;color:var(--soft);margin-bottom:8px}#ied #eFoodRow[hidden]{display:none}#ied .efc{display:flex;flex-wrap:wrap;gap:6px}#ied .efc button{min-height:32px;padding:0 10px;font-size:13px;background:var(--bg);color:var(--ink)}#ied .efc button[aria-pressed=true]{background:var(--red);color:#fff}
+#ied .ehint{font-size:12px;color:var(--soft);margin:8px 0 0;text-align:center}#ied label.f{display:grid;gap:3px;font-size:12px;color:var(--soft);margin-bottom:8px}#ied .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#ied .arow{display:flex;gap:6px}#ied .arow input{flex:1}#ied input,#ied select{width:100%;font-size:16px;border:0;background:var(--bg);border-radius:12px;padding:7px 11px;min-height:40px;color:var(--ink)}
 #ced label.f{display:grid;gap:4px;font-size:14px;color:var(--soft);margin-bottom:10px}
 #ced input,#ced select{width:100%;font-size:16px;border:0;background:var(--bg);border-radius:14px;padding:10px 12px;min-height:46px;color:var(--ink)}
 .pp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
@@ -376,16 +377,14 @@ dialog p.sub{margin:0 0 2px;color:var(--red);font-family:Jua,sans-serif;font-siz
   <button type="button" class="dx" id="eX" aria-label="닫기">×</button>
   <h3>버킷 수정</h3>
   <label class="f">하고 싶은 것<input id="eTitle" maxlength="80"></label>
-  <label class="f">장소<input id="ePlace" maxlength="60" placeholder="아무데나"></label>
-  <label class="f">주소 (선택)<input id="eAddr" maxlength="120" placeholder="카카오맵에서 찾아서 붙여 넣기"></label>
-  <a class="ekm" id="eKm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fee500"/></svg>카카오맵에서 주소 찾기</a>
-  <p class="ehint">카카오맵에서 가게를 찾아 주소를 복사한 뒤 위 칸에 붙여 넣어 주세요</p>
-  <label class="f">상세 내용 (선택)<input id="eMemo" maxlength="500" placeholder="안 적으면 알아서 적혀요"></label>
-  <label class="f">분류<select id="eCat"></select></label>
+  <div class="g2"><label class="f">장소<input id="ePlace" maxlength="60" placeholder="아무데나"></label><label class="f">분류<select id="eCat"></select></label></div>
   <div class="f" id="eFoodRow" hidden><span>어떤 음식</span><input id="eFood" maxlength="20" placeholder="예: 돈가스" aria-label="어떤 음식"><div class="efc" id="eFoodChips"></div></div>
+  <label class="f">주소 (선택)<span class="arow"><input id="eAddr" maxlength="120" placeholder="카카오맵에서 복사해 붙여 넣기"><a class="ekm" id="eKm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fee500"/></svg>찾기</a></span></label>
+  <label class="f">상세 내용 (선택)<input id="eMemo" maxlength="500" placeholder="안 적으면 알아서 적혀요"></label>
   <div class="f"><button type="button" class="esck" id="eSck" aria-pressed="false"><span class="bx">✓</span>계절 한정이에요</button>
   <div class="eseas" id="eSeas" hidden><button type="button" data-s="봄">봄</button><button type="button" data-s="여름">여름</button><button type="button" data-s="가을">가을</button><button type="button" data-s="겨울">겨울</button></div></div>
   <div class="btns"><button type="button" class="no" id="eNo">취소</button><button type="button" class="yes" id="eOk">저장</button></div>
+  <p class="ehint">바깥을 누르면 저장하고 닫혀요</p>
 </dialog>
 <dialog id="dlg">
   <button type="button" class="dx" id="dX" aria-label="닫기">×</button>
@@ -597,6 +596,7 @@ function openEdit(it){eItem=it;$("eTitle").value=it.title;$("ePlace").value=it.p
 function eKmUpd(){const pl=$("ePlace").value.trim(),t=$("eTitle").value.trim();const q=[pl&&pl!=="아무데나"?normPlace(pl):"",t].filter(Boolean).join(" ");$("eKm").href="https://map.kakao.com/link/search/"+encodeURIComponent(q||"맛집")}
 $("eTitle").addEventListener("input",eKmUpd);$("ePlace").addEventListener("input",eKmUpd);
 $("eX").onclick=$("eNo").onclick=()=>$("ied").close();
+$("ied").addEventListener("click",e=>{if(e.target!==$("ied"))return;const r=$("ied").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){$("eTitle").value.trim()?$("eOk").click():$("ied").close()}});
 $("eOk").onclick=()=>{if(!eItem)return;const t=$("eTitle").value.trim();if(!t)return;const d={...eItem,title:t,place:normPlace($("ePlace").value),addr:$("eAddr").value.trim(),memo:(m=>Object.values(AUTO).includes(m)?"":m)($("eMemo").value.trim()),cat:$("eCat").value,food:FOODS[$("eCat").value]?$("eFood").value.trim():"",season:eSea};$("ied").close();upsertLocal(d);save(d)};
 function onList(e){
   const b=e.target.closest("button[data-act]");
@@ -837,7 +837,7 @@ function courseCard(c){
     return `<li>${ico(SI[k])}<div><small>${n}</small>${v}</div></li>`}).join("");
   const when=c.date?`${esc(md(c.date))}${c.time?`<br>${esc(fmtT(c.time))}`:""}`:"아직 안 정했어요";
   return `<button class="cc ${ok?"ok":""} ${past?"past":""}" data-cid="${esc(c.id)}">
-    <div class="ch"><span class="av">${AV[c.planner]||AV["주원"]}</span><span class="who">${josa(c.planner)} 짰어요</span><span class="bd">${badge}${st}</span></div>
+    <div class="ch"><span class="wp ${c.planner==="동규"?"wd":"wj"}"><span class="av">${AV[c.planner]||AV["주원"]}</span><span class="who">${josa(c.planner)} 짰어요</span></span><span class="bd">${badge}${st}</span></div>
     <div class="ct">${esc(cname(c))}</div>
     <dl class="info"><div><dt>만나는 시간</dt><dd class="${c.date?"":"no"}">${when}</dd></div><div><dt>만나는 곳</dt><dd class="${c.meet?"":"no"}">${esc(c.meet||"아직 안 정했어요")}</dd></div></dl>
     <div class="pl2">예정 데이트</div><ul class="plist">${rows}</ul></button>`;
@@ -886,20 +886,23 @@ const timer=setTimeout(()=>{if(!ready){ready=true;toast("목록을 불러오지 
     await firebase.auth().signInAnonymously();
     const base="couples/zk-"+code.replace(/[^0-9A-Za-z가-힣_-]/g,"")+"-q7m2xv9p";
     db={collection:n=>fs.collection(base+"/"+n),doc:p=>fs.doc(base+"/"+p),batch:()=>fs.batch()};
-  }catch(e){clearTimeout(timer);ready=true;toast("연결하지 못했어요. Firebase 익명 로그인이 켜져 있는지 확인해 주세요");render();return}
+  }catch(e){clearTimeout(timer);ready=true;toast("연결하지 못했어요 ("+(e.code||e.message||"오류")+")");render();return}
   const ib=$("importOld");
   ib.onclick=async()=>{if(!confirm("예전에 적어 둔 버킷 "+OLD.dates.length+"개와 코스 "+OLD.courses.length+"개를 가져올까요?"))return;ib.disabled=true;ib.textContent="가져오는 중…";
     try{const b=db.batch();
       OLD.dates.forEach(({id,...d})=>b.set(db.doc("dates/"+id),d));OLD.courses.forEach(({id,...d})=>b.set(db.doc("courses/"+id),d));
-      await b.commit();try{localStorage.setItem("jjugyu-imported","1")}catch(e){}ib.hidden=true;toast("예전 목록을 가져왔어요")}
-    catch(e){ib.disabled=false;ib.textContent="예전 목록 가져오기";toast("가져오지 못했어요. 다시 눌러 주세요")}};
-  const showImport=()=>{let done=false;try{done=!!localStorage.getItem("jjugyu-imported")}catch(e){}ib.hidden=done||items.length>0;ib.textContent=`예전 목록 가져오기 (버킷 ${OLD.dates.length}개)`};
+      b.set(db.doc("meta/app"),{imported:true,at:Date.now()});await b.commit();metaDone=true;ib.hidden=true;toast("예전 목록을 가져왔어요")}
+    catch(e){ib.disabled=false;ib.textContent="예전 목록 가져오기";toast("가져오지 못했어요 ("+(e.code||e.message||"오류")+")")}};
+  let metaDone=false;
+  const showImport=()=>{ib.hidden=me!=="주원"||metaDone;ib.textContent=`예전 목록 가져오기 (버킷 ${OLD.dates.length}개)`};
+  db.doc("meta/app").onSnapshot(d=>{metaDone=!!(d.exists&&d.data()&&d.data().imported);showImport()},()=>{});
+  {const r0=render;render=function(){r0.apply(this,arguments);showImport()}}
   db.collection("dates").onSnapshot(snap=>{
     clearTimeout(timer);ready=true;
     items=snap.docs.map(d=>({id:d.id,...d.data()}));
     toast("쭈뀨 커플이 함께 쓰는 목록");showImport();
     render();renderCourses();
-  },()=>{clearTimeout(timer);ready=true;toast("목록을 불러오지 못했어요");render()});
+  },e=>{clearTimeout(timer);ready=true;toast("목록을 불러오지 못했어요 ("+(e&&e.code||"오류")+")");render()});
   db.collection("courses").onSnapshot(snap=>{courses=snap.docs.map(d=>({id:d.id,...d.data()}));renderCourses()},()=>toast("코스를 불러오지 못했어요"));
   const sig=a=>JSON.stringify(a.map(x=>[x.id,x.updatedAt||"",JSON.stringify(x)]).sort());
   setInterval(async()=>{if(document.hidden)return;try{
